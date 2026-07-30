@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milestone Escrow</title>
+    <!-- Fonts: Inter for clean sans-serif, Playfair Display for elegant serif accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-content">
+            <div class="logo">Milestone Escrow</div>
+            <div class="nav-links">
+                <a href="#demo">Demo</a>
+                <a href="#problem">Problem</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#roles">Roles</a>
+            </div>
+            <div class="nav-actions">
+                <span id="wallet-address" class="wallet-status">Not connected</span>
+                <button id="connect-wallet-btn" class="ios-btn ios-btn-primary">Connect Wallet</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">BUILT ON STELLAR • SOROBAN</div>
+                <h1 class="hero-title">Pay for work <span class="serif-italic">as it happens</span>, not before or after.</h1>
+                <p class="hero-subtitle">Client funds land in escrow once. Each milestone releases its own tranche only when the work behind it is approved — and if anyone disagrees, a neutral arbitrator settles it on-chain.</p>
+                <div class="hero-actions">
+                    <a href="#demo" class="ios-btn ios-btn-primary">See it work</a>
+                    <a href="#how-it-works" class="ios-btn ios-btn-secondary">How it works &darr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Demo Section -->
+        <section id="demo" class="demo-section">
+            <div class="section-container">
+                <div class="demo-header">
+                    <h2>Watch a milestone release live, on Testnet.</h2>
+                    <p>Connect your wallet and load a contract to interact with the escrow.</p>
+                </div>
+                
+                <div class="contract-setup ios-card">
+                    <div class="card-header">
+                        <h3>Active Contract</h3>
+                        <p class="subtitle">Enter a Soroban contract ID to interact with an escrow.</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="ios-input-group">
+                            <input type="text" id="contract-id" class="ios-input" placeholder="Contract ID (e.g. CDS...)" />
+                            <button id="load-contract-btn" class="ios-btn ios-btn-primary">Load Escrow</button>
+                        </div>
+                        <div id="tx-feedback" class="tx-feedback"></div>
+                    </div>
+                </div>
+
+                <div class="init-group ios-card" style="display: none;" id="init-group">
+                    <div class="card-header">
+                        <h3>Initialize Escrow</h3>
+                        <p class="subtitle">This contract is empty. Initialize it with testnet addresses.</p>
+                    </div>
+                    <div class="card-body form-stack">
+                        <div class="input-field">
+                            <label>Freelancer Address</label>
+                            <input type="text" id="init-freelancer" class="ios-input" placeholder="G..." value="GB24RKV44H5IIN4S5G5B75753L5Y6TIFG76W2Q3XU26W32BKVU7S6ZFA" />
+                        </div>
+                        <div class="input-field">
+                            <label>Arbitrator Address</label>
+                            <input type="text" id="init-arbitrator" class="ios-input" placeholder="G..." value="GC3V5QZIXB4Q6TUXZ6L5T4Z5Q6TUXZ6L5T4Z5Q6TUXZ6L5T4Z5Q6TUXZ" />
+                        </div>
+                        <div class="input-field">
+                            <label>Token Address (Testnet XLM)</label>
+                            <input type="text" id="init-token" class="ios-input" placeholder="C..." value="CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC" />
+                        </div>
+                        <button id="init-escrow-btn" class="ios-btn ios-btn-primary ios-btn-full">Initialize</button>
+                    </div>
+                </div>
+
+                <div class="milestones-container">
+                    <div id="milestone-list" class="milestone-grid">
+                        <div class="empty-state">No contract loaded.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section -->
+        <section id="problem" class="info-section border-top">
+            <div class="section-container">
+                <div class="eyebrow">THE PROBLEM</div>
+                <h2 class="section-title">Freelance payment is a trust exercise no one signed up for.</h2>
+                
+                <div class="grid-3">
+                    <div class="info-card">
+                        <div class="card-num">01</div>
+                        <h3>Pay upfront</h3>
+                        <p>The client takes on all the risk. The freelancer could vanish, and there's no way to claw the money back.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-num">02</div>
+                        <h3>Pay at the end</h3>
+                        <p>The freelancer takes on all the risk. Weeks of work can be waved away with "I'm not happy with this."</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-num">03</div>
+                        <h3>Disputes go nowhere</h3>
+                        <p>When the two sides disagree, there's no neutral process — just whoever has more leverage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works Section -->
+        <section id="how-it-works" class="info-section border-top">
+            <div class="section-container">
+                <div class="eyebrow">HOW IT WORKS</div>
+                <h2 class="section-title">Four steps, enforced by the contract — <span class="serif-italic">not by trust.</span></h2>
+                
+                <div class="grid-4">
+                    <div class="info-card">
+                        <div class="card-num">01</div>
+                        <h3>Fund</h3>
+                        <p>Client deposits the full project amount into escrow, split across agreed milestones.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-num">02</div>
+                        <h3>Deliver</h3>
+                        <p>Freelancer completes a milestone and marks it ready for review.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-num">03</div>
+                        <h3>Approve or dispute</h3>
+                        <p>Client releases that tranche — or raises a dispute if the work isn't there yet.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-num">04</div>
+                        <h3>Resolve</h3>
+                        <p>If disputed, a neutral arbitrator decides on-chain. No back-and-forth, no leverage games.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roles Section -->
+        <section id="roles" class="info-section border-top">
+            <div class="section-container">
+                <div class="eyebrow">WHO'S INVOLVED</div>
+                <h2 class="section-title">Three roles, one shared ledger.</h2>
+                
+                <div class="grid-3">
+                    <div class="role-card">
+                        <div class="role-label">CLIENT</div>
+                        <h3>Funds the work</h3>
+                        <p>Deposits the project budget and approves milestones as the work lands.</p>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-label">FREELANCER</div>
+                        <h3>Delivers the work</h3>
+                        <p>Gets paid tranche by tranche instead of waiting until the very end.</p>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-label">ARBITRATOR</div>
+                        <h3>Breaks the tie</h3>
+                        <p>Steps in only when there's a dispute, and settles it directly on-chain.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
